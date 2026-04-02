@@ -1,17 +1,12 @@
 import FoodCard from "./FoodCard"
 
 function FoodList({ products }) {
-  if (products.length === 0) {
-    return <p>No results found</p>
-  }
+  if (!products.length) return <p>No results found</p>
 
   return (
-    <div className="food-list">
-      {products.map((product) => (
-        <FoodCard
-          key={product.code}   // UNIQUE KEY
-          product={product}
-        />
+    <div>
+      {products.map((p) => (
+        <FoodCard key={p.code} product={p} />
       ))}
     </div>
   )
