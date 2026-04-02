@@ -1,63 +1,38 @@
-import { useParams, useNavigate } from "react-router-dom"
-import { useEffect, useState } from "react"
-import axios from "axios"
+import { useLocation, useNavigate } from "react-router-dom"
+import { useSelector, useDispatch } from "react-redux"
+import { addItem, removeItem } from "../store/savedSlice"
+import Button from "@mui/material/Button"
 
-function DetailPage({ saved, dispatch }) {
-  const { barcode } = useParams()
+function DetailPage() {
+  const { state } = useLocation()
   const navigate = useNavigate()
 
-  const [product, setProduct] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const product = state?.product
 
-  useEffect(() => {
-    let cancelled = false
+  const dispatch = useDispatch()
+  const saved = useSelector((state) => state.saved.items)
 
-    const fetchData = async () => {
-      try {
-        const res = await axios.get(
-          `https://world.openfoodfacts.org/api/v0/product/${barcode}.json`
-        )
+  if (!product) return <p>Product not found</p>
 
-        if (!cancelled) {
-          setProduct(res.data.product)
-        }
-      } catch (err) {
-        console.error(err)
-      } finally {
-        if (!cancelled) setLoading(false)
-      }
-    }
-
-    fetchData()
-
-    return () => (cancelled = true)
-  }, [barcode])
-
-  const isSaved = saved.some((p) => p.code === barcode)
-
-  const handleSave = () => {
-    if (isSaved) {
-      dispatch({ type: "REMOVE", code: barcode })
-    } else {
-      dispatch({ type: "ADD", product })
-    }
-  }
-
-  if (loading) return <p>Loading...</p>
+  const isSaved = saved.some((p) => p.code === product.code)
 
   return (
     <div>
-      <button onClick={() => navigate(-1)}>Back</button>
+      <Button onClick={() => navigate(-1)}>Back</Button>
 
       <h2>{product.product_name}</h2>
-
       <p>{product.brands}</p>
 
-      <p>Calories: {product.nutriments?.["energy-kcal_100g"]}</p>
-
-      <button onClick={handleSave}>
+      <Button
+        variant="contained"
+        onClick={() =>
+          isSaved
+            ? dispatch(removeItem(product.code))
+            : dispatch(addItem(product))
+        }
+      >
         {isSaved ? "Remove" : "Save"}
-      </button>
+      </Button>
     </div>
   )
 }

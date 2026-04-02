@@ -27,9 +27,8 @@ function useFoodSearch() {
       )
 
       setResults(filtered)
-    } catch (err) {
+    } catch {
       setError("Error fetching data")
-      setResults([])
     } finally {
       setLoading(false)
     }

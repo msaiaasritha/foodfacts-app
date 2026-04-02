@@ -1,9 +1,7 @@
 import FoodCard from "./FoodCard"
 
 function FoodList({ products }) {
-  if (products.length === 0) {
-    return <p>No results found</p>
-  }
+  if (!products.length) return <p>No results found</p>
 
   return (
     <div>

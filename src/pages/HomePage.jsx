@@ -1,7 +1,6 @@
+import useFoodSearch from "../hooks/useFoodSearch"
 import SearchBar from "../components/SearchBar"
 import FoodList from "../components/FoodList"
-import useFoodSearch from "../hooks/useFoodSearch"
-import ErrorMessage from "../components/ErrorMessage"
 
 function HomePage() {
   const { results, loading, error, searchFood } = useFoodSearch()
@@ -13,9 +12,7 @@ function HomePage() {
       <SearchBar onSearch={searchFood} />
 
       {loading && <p>Loading...</p>}
-      {error && <ErrorMessage message={error} />}
-
-      {!loading && results.length === 0 && <p>Search something...</p>}
+      {error && <p>{error}</p>}
 
       <FoodList products={results} />
     </div>

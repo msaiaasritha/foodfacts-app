@@ -1,16 +1,25 @@
+import AppBar from "@mui/material/AppBar"
+import Toolbar from "@mui/material/Toolbar"
+import Button from "@mui/material/Button"
+import Badge from "@mui/material/Badge"
 import { NavLink } from "react-router-dom"
+import { useSelector } from "react-redux"
 
-function NavBar({ savedCount }) {
+function NavBar() {
+  const count = useSelector((state) => state.saved.items.length)
+
   return (
-    <nav>
-      <h2>🥗 FoodFacts</h2>
+    <AppBar position="static">
+      <Toolbar>
+        <Button color="inherit" component={NavLink} to="/">
+          Search
+        </Button>
 
-      <NavLink to="/">Search</NavLink>
-
-      <NavLink to="/saved">
-        Saved {savedCount > 0 && <span>({savedCount})</span>}
-      </NavLink>
-    </nav>
+        <Button color="inherit" component={NavLink} to="/saved">
+          Saved <Badge badgeContent={count} color="secondary" />
+        </Button>
+      </Toolbar>
+    </AppBar>
   )
 }
 

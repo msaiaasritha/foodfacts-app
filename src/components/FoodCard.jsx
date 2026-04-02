@@ -1,23 +1,28 @@
+import Card from "@mui/material/Card"
+import CardContent from "@mui/material/CardContent"
+import Typography from "@mui/material/Typography"
 import { useNavigate } from "react-router-dom"
 
 function FoodCard({ product }) {
   const navigate = useNavigate()
 
   return (
-    <div
-      className="food-card"
-      onClick={() => navigate(`/product/${product.code}`)}
-      style={{ cursor: "pointer" }}
+    <Card
+      onClick={() =>
+        navigate(`/product/${product.code}`, { state: { product } })
+      }
+      sx={{ cursor: "pointer", margin: 2 }}
     >
-      {product.image_small_url && (
-        <img src={product.image_small_url} width="100" />
-      )}
+      <CardContent>
+        <Typography variant="h6">
+          {product.product_name || "Unknown"}
+        </Typography>
 
-      <h3>{product.product_name}</h3>
-      <p>{product.brands}</p>
-
-      <p>Calories: {product.nutriments?.["energy-kcal_100g"]}</p>
-    </div>
+        <Typography color="text.secondary">
+          {product.brands || "No Brand"}
+        </Typography>
+      </CardContent>
+    </Card>
   )
 }
 
