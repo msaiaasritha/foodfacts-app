@@ -6,12 +6,9 @@ function FoodList({ products }) {
   }
 
   return (
-    <div className="food-list">
-      {products.map((product) => (
-        <FoodCard
-          key={product.code}   // UNIQUE KEY
-          product={product}
-        />
+    <div>
+      {products.map((p) => (
+        <FoodCard key={p.code} product={p} />
       ))}
     </div>
   )

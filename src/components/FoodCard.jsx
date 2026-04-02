@@ -1,17 +1,22 @@
+import { useNavigate } from "react-router-dom"
+
 function FoodCard({ product }) {
-  const { product_name, brands, nutriments, image_small_url } = product
+  const navigate = useNavigate()
 
   return (
-    <div className="food-card">
-      {image_small_url && <img src={image_small_url} alt={product_name} />}
+    <div
+      className="food-card"
+      onClick={() => navigate(`/product/${product.code}`)}
+      style={{ cursor: "pointer" }}
+    >
+      {product.image_small_url && (
+        <img src={product.image_small_url} width="100" />
+      )}
 
-      <h2>{product_name || "Unknown Product"}</h2>
-      <p>{brands || "No Brand"}</p>
+      <h3>{product.product_name}</h3>
+      <p>{product.brands}</p>
 
-      <p>Calories: {nutriments?.['energy-kcal_100g'] || "N/A"}</p>
-      <p>Protein: {nutriments?.proteins_100g || "N/A"}</p>
-      <p>Carbs: {nutriments?.carbohydrates_100g || "N/A"}</p>
-      <p>Fat: {nutriments?.fat_100g || "N/A"}</p>
+      <p>Calories: {product.nutriments?.["energy-kcal_100g"]}</p>
     </div>
   )
 }
